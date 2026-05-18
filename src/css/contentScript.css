@@ -1,0 +1,113 @@
+:root {
+  --markpdf-font: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+#markpdf-status-panel {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 2147483647;
+  width: min(360px, calc(100vw - 36px));
+  box-sizing: border-box;
+  border: 1px solid rgba(20, 25, 35, 0.14);
+  border-radius: 8px;
+  background: #ffffff;
+  color: #171923;
+  box-shadow: 0 18px 42px rgba(18, 24, 40, 0.22);
+  padding: 14px;
+  font: 14px/1.45 var(--markpdf-font);
+}
+
+#markpdf-status-panel * {
+  box-sizing: border-box;
+}
+
+#markpdf-status-panel .markpdf-title {
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+#markpdf-status-panel .markpdf-detail {
+  font-size: 13px;
+  color: #394150;
+  word-break: break-word;
+}
+
+#markpdf-status-panel .markpdf-progress {
+  height: 6px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #e7ebf2;
+  margin-top: 12px;
+}
+
+#markpdf-status-panel .markpdf-progress span {
+  display: block;
+  width: 4%;
+  height: 100%;
+  border-radius: inherit;
+  background: #1976d2;
+  transition: width 180ms ease;
+}
+
+#markpdf-status-panel[data-tone="success"] .markpdf-progress span {
+  background: #16834a;
+}
+
+#markpdf-status-panel[data-tone="error"] .markpdf-progress span {
+  background: #c03535;
+}
+
+#markpdf-status-panel .markpdf-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+#markpdf-status-panel .markpdf-actions:empty {
+  display: none;
+}
+
+#markpdf-status-panel button {
+  min-height: 30px;
+  border: 1px solid #c8cfda;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #171923;
+  cursor: pointer;
+  font: 600 12px/1 var(--markpdf-font);
+  padding: 0 10px;
+}
+
+#markpdf-status-panel button:hover {
+  border-color: #171923;
+}
+
+@media (prefers-color-scheme: dark) {
+  #markpdf-status-panel {
+    border-color: rgba(226, 232, 240, 0.18);
+    background: #161b24;
+    color: #f3f6fb;
+    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.42);
+  }
+
+  #markpdf-status-panel .markpdf-detail {
+    color: #d7dce5;
+  }
+
+  #markpdf-status-panel .markpdf-progress {
+    background: #2b3342;
+  }
+
+  #markpdf-status-panel button {
+    border-color: #4c576a;
+    background: #202838;
+    color: #f3f6fb;
+  }
+
+  #markpdf-status-panel button:hover {
+    border-color: #f3f6fb;
+  }
+}

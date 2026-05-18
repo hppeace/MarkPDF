@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "MarkPDF",
+  "version": "1.0.0",
+  "description": "在网页上传 PDF 时自动转换为 Markdown。",
+  "permissions": ["storage", "offscreen"],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "src/js/background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["src/js/contentScript.js"],
+      "css": ["src/css/contentScript.css"],
+      "run_at": "document_start"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "MarkPDF"
+  }
+}

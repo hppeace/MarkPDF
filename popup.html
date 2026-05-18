@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MarkPDF 设置</title>
+  <link rel="stylesheet" href="src/css/popup.css">
+</head>
+<body>
+  <main id="popupContent">
+    <header class="popup-header">
+      <h1>MarkPDF</h1>
+      <p>上传论文 PDF 前自动转换为 Markdown</p>
+    </header>
+
+    <section class="panel">
+      <label class="switch-row">
+        <span>
+          <strong>自动拦截 PDF 上传</strong>
+          <small>拖拽或选择 PDF 时替换为 .md 文件</small>
+        </span>
+        <input id="autoConvertPdfUploads" type="checkbox">
+      </label>
+
+      <label class="field" for="mineruMode">
+        <span class="label-text">MinerU 接口</span>
+        <select id="mineruMode">
+          <option value="agent">Agent 轻量解析（无需 Token）</option>
+          <option value="standard">精准解析（需要 Token）</option>
+        </select>
+      </label>
+
+      <label class="field" id="mineruApiTokenField" for="mineruApiToken" hidden>
+        <span class="label-text">MinerU API Token</span>
+        <input
+          id="mineruApiToken"
+          type="password"
+          placeholder="Bearer Token"
+          autocomplete="off"
+          spellcheck="false"
+        >
+      </label>
+
+      <label class="field" id="mineruModelVersionField" for="mineruModelVersion" hidden>
+        <span class="label-text">精准解析模型</span>
+        <select id="mineruModelVersion">
+          <option value="vlm">vlm（推荐）</option>
+          <option value="pipeline">pipeline</option>
+        </select>
+      </label>
+
+      <label class="field" for="mineruLanguage">
+        <span class="label-text">文档语言</span>
+        <select id="mineruLanguage">
+          <option value="ch">中英文</option>
+          <option value="en">英文</option>
+          <option value="japan">日文为主</option>
+          <option value="korean">韩文</option>
+          <option value="chinese_cht">繁体中文为主</option>
+        </select>
+      </label>
+
+      <label class="field" for="mineruPageRange">
+        <span class="label-text">页码范围</span>
+        <input id="mineruPageRange" type="text" placeholder="留空解析全文，例如 1-10">
+      </label>
+
+      <div class="check-grid" aria-label="解析选项">
+        <label>
+          <input id="mineruEnableTable" type="checkbox">
+          表格
+        </label>
+        <label>
+          <input id="mineruEnableFormula" type="checkbox">
+          公式
+        </label>
+        <label>
+          <input id="mineruIsOcr" type="checkbox">
+          OCR
+        </label>
+      </div>
+
+      <label class="switch-row compact">
+        <span>
+          <strong>转换后同时下载</strong>
+          <small>自动上传失败时也能拿到 Markdown</small>
+        </span>
+        <input id="downloadAfterConversion" type="checkbox">
+      </label>
+    </section>
+
+    <footer>
+      <a href="https://mineru.net/apiManage/docs" target="_blank" rel="noreferrer">MinerU API 文档</a>
+      <span id="saveStatus">设置会自动保存</span>
+    </footer>
+  </main>
+
+  <script src="src/js/popup.js"></script>
+</body>
+</html>
